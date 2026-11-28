@@ -21,8 +21,9 @@ and the generating function is Σ a(n)xⁿ = 2x(1 + 15x + 3x² − x³)/(1 − x
 | [`A202865/Proof.lean`](A202865/Proof.lean) | The proof, `theorem OMA.solution : type_of% @OMA.S_oeis_a202865.main`. |
 | [`validation/`](validation) | Independent checks (below). |
 
-The statement is the one submitted to [Left to Solve](https://lefttosolve.com/p/oeis-a202865)
-([pull request #36528](https://github.com/lefttosolve2/open-math-agents/pull/36528)), unchanged.
+The statement is the one on [Left to Solve](https://lefttosolve.com/p/oeis-a202865), unchanged
+([statement pull request #36528](https://github.com/lefttosolve2/open-math-agents/pull/36528), merged 2026-11-28).
+The proof is submitted there as [pull request #40467](https://github.com/lefttosolve2/open-math-agents/pull/40467).
 
 ## How the proof works
 
