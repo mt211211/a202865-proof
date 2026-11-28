@@ -53,6 +53,7 @@ The statement is the one submitted to [Left to Solve](https://lefttosolve.com/p/
 | [`validation/parent_table.c`](validation/parent_table.c) | The same reading of the title reproduces the parent table [A202864](https://oeis.org/A202864) for 1 × 1 up to 4 × 4 arrays (for example 1346 and 41852). Two alternative readings give 0. | all match |
 
 The proof also passes the Left to Solve checker (`tools/check.sh`: lint, compile, statement guard, axiom audit).
+The [`verify` workflow](.github/workflows/verify.yml) re-runs every Lean and Python check on GitHub from a clean machine.
 
 ## Reproduce
 

@@ -1,0 +1,42 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the Mathlib cache
+        run: lake exe cache get
+
+      - name: Build statement and proof
+        run: lake build
+
+      - name: Axiom audit (only propext, Classical.choice, Quot.sound)
+        run: |
+          lake env lean validation/Axioms.lean | tee axioms.txt
+          grep -qF "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.txt
+
+      - name: Independent kernel replay (leanchecker)
+        run: |
+          lake env leanchecker A202865.Statement
+          lake env leanchecker A202865.Proof
+
+      - name: The Lean definition reproduces the OEIS terms (kernel evaluation)
+        run: lake env lean validation/DataCheck.lean
+
+      - name: Brute-force count against the OEIS terms and the closed form
+        run: |
+          python3 validation/brute_force.py | tee bf.txt
+          ! grep -q MISMATCH bf.txt
